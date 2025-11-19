@@ -3,7 +3,7 @@ from . import views
 
 urlpatterns = [
     path('', views.index, name='index'),
-    path('cmdb/', views.cmdb, name='cmdb'),
+    path('add/', views.add, name='add'),
 ]
 
 

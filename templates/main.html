@@ -36,17 +36,21 @@
             <tr>
               <th>资产ID</th>
               <th>资产名称</th>
-              <th>资产类型</th>
               <th>资产IP</th>
-              <th>资产状态</th>
+              <th>磁盘</th>
+              <th>内存</th>
+              <th>CPU</th>
+              <th>描述</th>
             </tr>
             {% for host in host_list %}
             <tr>
               <td>{{ host.id }}</td>
               <td>{{ host.hostname }}</td>
-              <td>{{ host.get_asset_type_display }}</td>
               <td>{{ host.ip }}</td>
-              <td>{{ host.get_status_display }}</td>
+              <td>{{ host.disk }}</td>
+              <td>{{ host.mem }}</td>
+              <td>{{ host.cpu }}</td>
+              <td>{{ host.desc }}</td>
             </tr>
             {% endfor %}
           </table>
