@@ -1,5 +1,5 @@
 from operator import index
-from django.shortcuts import render, HttpResponse,redirect
+from django.shortcuts import render, HttpResponse, redirect, get_object_or_404
 from .models import Host
 from .form import hostform
 
@@ -17,4 +17,15 @@ def add(request):
     else:
         form = hostform()
     return render(request, "add.html", {'form': form})
+
+def edit(request, pk):
+    instance = get_object_or_404(Host, pk=pk)
+    if request.method == 'POST':
+        form = hostform(request.POST, instance=instance)
+        if form.is_valid():
+            form.save()
+            return redirect('index')
+    else:
+        form = hostform(instance=instance)
+    return render(request, "edit.html", {'form': form, 'host': instance})
 # Create your views here.
