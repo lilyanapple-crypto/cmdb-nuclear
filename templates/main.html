@@ -54,6 +54,10 @@
               <td>{{ host.desc }}</td>
               <td>
                 <a href="{% url 'edit' host.id %}" class="btn btn-xs btn-primary">编辑</a>
+                <form method="post" action="{% url 'delete' host.id %}" style="display:inline">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-xs btn-danger" onclick="return confirm('确认删除该资产吗？')">删除</button>
+                </form>
               </td>
             </tr>
             {% endfor %}

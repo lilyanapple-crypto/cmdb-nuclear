@@ -28,4 +28,11 @@ def edit(request, pk):
     else:
         form = hostform(instance=instance)
     return render(request, "edit.html", {'form': form, 'host': instance})
+
+def delete(request, pk):
+    instance = get_object_or_404(Host, pk=pk)
+    if request.method == 'POST':
+        instance.delete()
+        return redirect('index')
+    return redirect('index')
 # Create your views here.
